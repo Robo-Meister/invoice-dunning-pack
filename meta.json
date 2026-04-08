@@ -1,0 +1,20 @@
+{
+  "key": "invoice-dunning-pack",
+  "name": "Invoice Dunning Pack",
+  "channel": "stable",
+  "version": "0.1.0",
+  "type": "workflow",
+  "entry": "app.json",
+  "description": "Automated invoice reminders and escalations for overdue balances.",
+  "workflows": [
+    "workflows/invoice_overdue.json",
+    "workflows/promise_to_pay.json"
+  ],
+  "regulations": [
+    "dunning-cadence-policy",
+    "promise-to-pay-policy"
+  ],
+  "tags": ["finance", "collections", "dunning", "automation"],
+  "available": true,
+  "license": "standard"
+}

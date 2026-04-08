@@ -1,0 +1,11 @@
+{
+  "key": "invoice_overdue",
+  "name": "Invoice Overdue Dunning",
+  "description": "Send scheduled reminders and escalate when invoices remain unpaid.",
+  "steps": [
+    { "name": "Confirm invoice overdue", "type": "check" },
+    { "name": "Send reminder", "type": "output", "fields": ["invoice_id", "customer_contact", "message"] },
+    { "name": "Escalate or pause services", "type": "decision", "fields": ["escalation_rule"] }
+  ],
+  "category": "finance-collections"
+}

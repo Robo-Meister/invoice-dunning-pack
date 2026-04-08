@@ -1,0 +1,73 @@
+{
+  "defaultRoute": "dunning_dashboard",
+  "requiresInitialSetup": true,
+  "priority": 5,
+  "icon": "fa-file-invoice-dollar",
+  "color": "#FF8A4C",
+  "description": "Automate reminders and escalation for overdue invoices.",
+  "tags": ["finance", "dunning", "automation"],
+  "routes": {
+    "dunning_dashboard": {
+      "path": "/app/dunning/dashboard",
+      "scope": "dunning",
+      "entityType": "invoice",
+      "view": "dashboard"
+    },
+    "dunning_overdue_list": {
+      "path": "/app/dunning/overdue_list",
+      "scope": "dunning",
+      "entityType": "invoice",
+      "view": "list",
+      "filters": {
+        "status": "overdue"
+      }
+    },
+    "dunning_promises_list": {
+      "path": "/app/dunning/promises_list",
+      "scope": "dunning",
+      "entityType": "invoice",
+      "view": "list",
+      "filters": {
+        "status": "promise_to_pay"
+      }
+    },
+    "dunning_templates": {
+      "path": "/app/dunning/templates",
+      "scope": "dunning",
+      "entityType": "message_template",
+      "view": "list"
+    },
+    "dunning_delivery_log": {
+      "path": "/app/dunning/delivery_log",
+      "scope": "dunning",
+      "entityType": "message_delivery",
+      "view": "list"
+    },
+    "dunning_policies": {
+      "path": "/app/dunning/policies",
+      "scope": "dunning",
+      "entityType": "policy",
+      "view": "list"
+    },
+    "dunning_channels": {
+      "path": "/app/dunning/channels",
+      "scope": "dunning",
+      "entityType": "channel",
+      "view": "list"
+    }
+  },
+  "menu": {
+    "Collections": {
+      "Overdue Queue": "dunning_overdue_list",
+      "Promise to Pay": "dunning_promises_list"
+    },
+    "Messaging": {
+      "Templates": "dunning_templates",
+      "Delivery Log": "dunning_delivery_log"
+    },
+    "Settings": {
+      "Cadence Policies": "dunning_policies",
+      "Channels": "dunning_channels"
+    }
+  }
+}

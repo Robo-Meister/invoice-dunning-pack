@@ -1,0 +1,25 @@
+{
+  "type": "regulations",
+  "regulation_id": "promise-to-pay-policy",
+  "title": "Promise-to-pay policy",
+  "context_rules": {
+    "jurisdiction_match": ["any"],
+    "sector_match": ["Services"],
+    "product_type_in": ["B2B", "B2C"],
+    "company_size": "any"
+  },
+  "ai_adaptive_fields": [
+    {
+      "field": "max_snooze_days",
+      "dynamic_source": "policy_defaults",
+      "context_dependencies": ["organisation.payment_terms"]
+    }
+  ],
+  "intelligent_flows": [
+    {
+      "event": "payment.promise.recorded",
+      "conditions": ["promise_date != null"],
+      "actions": ["snooze_dunning", "notify_account_owner"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "key": "promise_to_pay",
+  "name": "Promise To Pay",
+  "description": "Record a promise date and snooze reminders until the deadline.",
+  "steps": [
+    { "name": "Record promise", "type": "input", "fields": ["invoice_id", "promise_date"] },
+    { "name": "Snooze reminders", "type": "timer", "fields": ["promise_date"] },
+    { "name": "Resume dunning on miss", "type": "decision", "fields": ["payment_status"] }
+  ],
+  "category": "finance-collections"
+}

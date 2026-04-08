@@ -1,0 +1,25 @@
+{
+  "type": "regulations",
+  "regulation_id": "dunning-cadence-policy",
+  "title": "Dunning cadence policy",
+  "context_rules": {
+    "jurisdiction_match": ["any"],
+    "sector_match": ["Services"],
+    "product_type_in": ["B2B", "B2C"],
+    "company_size": "any"
+  },
+  "ai_adaptive_fields": [
+    {
+      "field": "cadence_days",
+      "dynamic_source": "policy_defaults",
+      "context_dependencies": ["organisation.payment_terms"]
+    }
+  ],
+  "intelligent_flows": [
+    {
+      "event": "invoice.overdue",
+      "conditions": ["invoice.status = unpaid", "grace_period_met = true"],
+      "actions": ["send_dunning_reminder", "log_dunning_attempt"]
+    }
+  ]
+}
